@@ -7,6 +7,15 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
     <meta name="theme-color" content="#070917" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f0f1f5" media="(prefers-color-scheme: light)">
+    <script>
+        // Apply theme before first paint to avoid a flash of the wrong theme
+        try {
+            var savedTheme = localStorage.theme;
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,7 +272,7 @@
             font-weight: 600;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: rgba(99,102,241,0.4);
+            color: rgba(160,171,255,0.62);
         }
 
         /* ========== Scrollbar ========== */
@@ -356,7 +365,7 @@
         html:not(.dark) .sidebar-link:hover { color: #3730a3; background: rgba(99,102,241,0.07); }
         html:not(.dark) .sidebar-link.active { color: #3730a3; background: rgba(99,102,241,0.1); }
         html:not(.dark) .sidebar-link.active::before { background: linear-gradient(180deg, #4f46e5, #059669); }
-        html:not(.dark) .sidebar-group { color: #8b8fb0; }
+        html:not(.dark) .sidebar-group { color: #6b7094; }
 
         /* Cards */
         html:not(.dark) .glow-card {
@@ -491,9 +500,11 @@
         html:not(.dark) .nav-glass .text-accent-400\/70 { color: #047857 !important; }
 
         /* --- Footer --- */
+        footer .text-void-400 { color: #8b93b5; }
+        footer .text-void-600 { color: #707aa1; }
         html:not(.dark) footer { border-top-color: rgba(30,33,64,0.1) !important; }
         html:not(.dark) footer .text-void-300 { color: #3d4060 !important; }
-        html:not(.dark) footer .text-void-500 { color: #6b7094 !important; }
+        html:not(.dark) footer .text-void-400 { color: #6b7094 !important; }
         html:not(.dark) footer .text-void-600 { color: #8b8fb0 !important; }
         html:not(.dark) footer a:hover { color: #4338ca !important; }
 
@@ -506,10 +517,10 @@
         html:not(.dark) .text-\[0\.7rem\] { color: #5b5f80 !important; }
         html:not(.dark) .text-\[0\.65rem\] { color: #047857 !important; }
 
-        /* --- Primary button stays vivid in light --- */
-        html:not(.dark) .bg-gradient-to-r.from-accent-400 { color: #fff !important; }
-        html:not(.dark) .bg-gradient-to-r.from-accent-400 .text-void-950 { color: #fff !important; }
-        html:not(.dark) .text-void-950 { color: #fff !important; }
+        /* --- Primary button: dark text keeps contrast on the neon gradient --- */
+        html:not(.dark) .bg-gradient-to-r.from-accent-400 { color: #063b2f !important; }
+        html:not(.dark) .bg-gradient-to-r.from-accent-400 .text-void-950 { color: #063b2f !important; }
+        html:not(.dark) .text-void-950 { color: #063b2f !important; }
 
         /* --- Feature card emoji shadow in light --- */
         html:not(.dark) .group:hover .group-hover\:shadow-cyber-500\/10 { --tw-shadow-color: rgba(99,102,241,0.08) !important; }
@@ -517,6 +528,77 @@
 
         /* ========== Hero Particle Canvas ========== */
         #heroCanvas { position: absolute; inset: 0; z-index: 0; }
+
+        /* ========== UI Polish ========== */
+        html { color-scheme: dark; }
+        html:not(.dark) { color-scheme: light; }
+        body { -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+        main { overflow-x: clip; }
+        h1, h2, h3, h4 { text-wrap: balance; }
+        p { text-wrap: pretty; }
+        ::selection { background: rgba(0,255,200,0.22); color: inherit; }
+        :where(a, button):focus-visible {
+            outline: 2px solid rgba(0,255,200,0.65);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        /* Brand mark — reuses the favicon mascot so nav and tab stay identical */
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+            box-shadow:
+                0 2px 10px rgba(0,0,0,0.35),
+                0 0 0 1px rgba(255,255,255,0.10),
+                inset 0 0 0 1px rgba(5,5,5,0.04);
+            transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s;
+        }
+        .brand-mark img { width: 100%; height: 100%; display: block; }
+        a:hover > .brand-mark {
+            transform: translateY(-1px) rotate(-4deg);
+            box-shadow:
+                0 6px 20px rgba(0,255,200,0.18),
+                0 0 0 1px rgba(0,255,200,0.28);
+        }
+        .brand-mark-sm { width: 30px; height: 30px; border-radius: 8px; }
+        html:not(.dark) .brand-mark {
+            box-shadow:
+                0 2px 8px rgba(30,33,64,0.10),
+                0 0 0 1px rgba(30,33,64,0.10);
+        }
+
+        /* Code titlebar: keep dots + language label left, copy button right */
+        .code-titlebar { justify-content: flex-start; gap: 14px; padding-right: 84px; }
+        .code-lang { margin-right: auto; }
+        .copy-btn { top: 9px; right: 12px; }
+
+        /* Sidebar fine-tuning */
+        .sidebar { scrollbar-width: thin; scrollbar-color: rgba(99,102,241,0.22) transparent; }
+        .sidebar-link { line-height: 1.35; }
+
+        @media (max-width: 640px) {
+            .code-body { padding: 16px 14px; }
+            pre code.hljs { font-size: 0.76rem; line-height: 1.7; }
+            .code-titlebar { padding: 10px 12px; padding-right: 76px; }
+            .code-dots span { width: 10px; height: 10px; }
+            .brand-mark { width: 34px; height: 34px; }
+        }
+        @media (hover: none) {
+            .copy-btn { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -527,14 +609,14 @@
     <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
         <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <button id="menuBtn" class="lg:hidden p-2 -ml-2 rounded-xl hover:bg-white/5 text-void-300" aria-label="菜单">
+                <button id="menuBtn" class="lg:hidden p-2 -ml-2 rounded-xl hover:bg-white/5 text-void-300" aria-label="菜单" aria-controls="sidebar" aria-expanded="false">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                 </button>
-                <a href="#" class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyber-600 to-accent-500 flex items-center justify-center shadow-lg shadow-cyber-600/20">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    </div>
-                    <span class="font-display font-bold text-base tracking-tight text-white hidden sm:block">Scrapling<span class="text-cyber-400 ml-1.5 font-normal text-sm">教程</span></span>
+                <a href="#" class="flex items-center gap-2.5 group" aria-label="Scrapling 中文教程首页">
+                    <span class="brand-mark">
+                        <img src="favicon.svg" alt="" width="36" height="36" decoding="async">
+                    </span>
+                    <span class="font-display font-bold text-[15px] sm:text-base tracking-tight text-white">Scrapling<span class="text-cyber-400 ml-1.5 font-normal text-xs sm:text-sm">教程</span></span>
                 </a>
             </div>
             <div class="flex items-center gap-1.5">
@@ -637,10 +719,10 @@
 
     <!-- ==================== MAIN ==================== -->
     <main class="lg:ml-[272px] pt-16 relative z-10">
-        <div class="max-w-[820px] mx-auto px-5 sm:px-10 py-12 sm:py-20">
+        <div class="max-w-[920px] mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-20">
 
             <!-- ========== HERO ========== -->
-            <section id="hero" class="mb-28 relative">
+            <section id="hero" class="mb-20 sm:mb-28 relative">
                 <!-- Decorative orbs -->
                 <div class="absolute -top-20 -left-20 w-72 h-72 bg-cyber-600/10 rounded-full blur-[100px] pointer-events-none"></div>
                 <div class="absolute top-10 -right-20 w-60 h-60 bg-accent-400/8 rounded-full blur-[80px] pointer-events-none"></div>
@@ -655,7 +737,7 @@
                     </div>
                 </div>
 
-                <h1 class="animate-in delay-1 font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-7">
+                <h1 class="animate-in delay-1 font-display text-[2.15rem] sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-7">
                     <span class="text-white block">Scrapling</span>
                     <span class="text-gradient block mt-1">自适应网页抓取框架</span>
                 </h1>
@@ -715,10 +797,10 @@ products = page.css('.product', adaptive=True)</code></pre></div>
             </section>
 
             <!-- ========== INSTALL ========== -->
-            <section id="install" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-10">安装指南</h2>
+            <section id="install" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">安装指南</h2>
 
-                <div class="space-y-5 mt-14">
+                <div class="space-y-5 mt-8">
                     <!-- Step 1 -->
                     <div class="glow-card p-6 sm:p-8">
                         <div class="flex items-center gap-4 mb-5">
@@ -822,7 +904,7 @@ docker pull ghcr.io/d4vinci/scrapling:latest</code></pre></div>
                         <div class="text-accent-400 mt-0.5 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-sm text-accent-300/80 mb-3"><span class="font-semibold text-accent-300">提示</span> — 也可以在代码中安装浏览器依赖：</p>
                             <div class="code-window">
                                 <div class="code-body" style="padding: 14px 18px;"><pre><code class="language-python">from scrapling.cli import install
@@ -847,10 +929,10 @@ https://github.com/D4Vinci/Scrapling/raw/refs/heads/main/agent-skill/Scrapling-S
             </section>
 
             <!-- ========== QUICKSTART ========== -->
-            <section id="quickstart" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-10">快速入门</h2>
+            <section id="quickstart" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">快速入门</h2>
 
-                <div class="mt-14 space-y-6">
+                <div class="mt-8 space-y-6">
                     <div class="code-window">
                         <div class="code-titlebar">
                             <div class="code-dots"><span></span><span></span><span></span></div>
@@ -888,9 +970,9 @@ MySpider().start()</code></pre></div>
             </section>
 
             <!-- ========== FETCHER ========== -->
-            <section id="fetcher" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">HTTP 抓取器</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">Fetcher</code> 和 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">FetcherSession</code> 实现快速且隐蔽的 HTTP 请求</p>
+            <section id="fetcher" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">HTTP 抓取器</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">Fetcher</code> 和 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">FetcherSession</code> 实现快速且隐蔽的 HTTP 请求</p>
 
                 <div class="code-window mb-8">
                     <div class="code-titlebar">
@@ -935,9 +1017,9 @@ quotes = page.css('.quote .text::text').getall()</code></pre></div>
             </section>
 
             <!-- ========== STEALTHY ========== -->
-            <section id="stealthy" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">隐身抓取器</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">StealthyFetcher</code> 绕过 Cloudflare Turnstile 等反机器人系统</p>
+            <section id="stealthy" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">隐身抓取器</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">StealthyFetcher</code> 绕过 Cloudflare Turnstile 等反机器人系统</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -977,9 +1059,9 @@ with StealthySession(record_requests=True) as session:
             </section>
 
             <!-- ========== REMOTE ========== -->
-            <section id="remote" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">远程浏览器会话</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">通过 CDP 连接本机、远程服务器或浏览器服务商提供的 Chromium。v0.5 已移除 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code>，浏览器抓取统一使用隐身后端</p>
+            <section id="remote" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">远程浏览器会话</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">通过 CDP 连接本机、远程服务器或浏览器服务商提供的 Chromium。v0.5 已移除 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code>，浏览器抓取统一使用隐身后端</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1009,9 +1091,9 @@ page = StealthyFetcher.fetch("https://example.com", headless=True)</code></pre><
             </section>
 
             <!-- ========== SESSIONS ========== -->
-            <section id="sessions" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">异步会话管理</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">所有抓取器完整支持异步，提供专用异步会话类</p>
+            <section id="sessions" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">异步会话管理</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">所有抓取器完整支持异步，提供专用异步会话类</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1042,9 +1124,9 @@ asyncio.run(main())</code></pre></div>
             </section>
 
             <!-- ========== SPIDER ========== -->
-            <section id="spider" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">基础爬虫</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">类 Scrapy 的 API，支持并发请求、分页跟踪和数据导出</p>
+            <section id="spider" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">基础爬虫</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">类 Scrapy 的 API，支持并发请求、分页跟踪和数据导出</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1099,9 +1181,9 @@ result.items.to_xml("quotes.xml")       # 导出 XML</code></pre></div>
             </section>
 
             <!-- ========== MULTI SESSION ========== -->
-            <section id="multi-session" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">多会话爬虫</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">在单个爬虫中混合使用 HTTP 请求和隐身浏览器会话</p>
+            <section id="multi-session" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">多会话爬虫</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">在单个爬虫中混合使用 HTTP 请求和隐身浏览器会话</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1131,9 +1213,9 @@ class MultiSessionSpider(Spider):
             </section>
 
             <!-- ========== CHECKPOINT ========== -->
-            <section id="checkpoint" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">暂停与恢复</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">基于检查点的爬取持久化，Ctrl+C 优雅关闭，重启自动恢复</p>
+            <section id="checkpoint" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">暂停与恢复</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">基于检查点的爬取持久化，Ctrl+C 优雅关闭，重启自动恢复</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1154,9 +1236,9 @@ QuotesSpider(crawldir="./crawl_data").start()
             </section>
 
             <!-- ========== SELECTORS ========== -->
-            <section id="selectors" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">选择器与导航</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">CSS、XPath、BeautifulSoup 风格、文本搜索等多种选择方式</p>
+            <section id="selectors" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">选择器与导航</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">CSS、XPath、BeautifulSoup 风格、文本搜索等多种选择方式</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1201,9 +1283,9 @@ page = Selector("&lt;html&gt;...&lt;/html&gt;")
             </section>
 
             <!-- ========== ADAPTIVE ========== -->
-            <section id="adaptive" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">自适应抓取</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">智能相似度算法，在网站变化后自动重新定位元素</p>
+            <section id="adaptive" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">自适应抓取</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">智能相似度算法，在网站变化后自动重新定位元素</p>
 
                 <div class="grid sm:grid-cols-2 gap-4 mb-8">
                     <div class="glow-card p-6">
@@ -1241,9 +1323,9 @@ products = page.css('.product', adaptive=True)</code></pre></div>
             </section>
 
             <!-- ========== CLI ========== -->
-            <section id="cli" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">命令行工具</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">无需编写代码即可抓取和提取网页内容</p>
+            <section id="cli" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">命令行工具</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">无需编写代码即可抓取和提取网页内容</p>
 
                 <div class="space-y-5">
                     <div class="code-window">
@@ -1297,14 +1379,14 @@ scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre
             </section>
 
             <!-- ========== BENCHMARKS ========== -->
-            <section id="benchmarks" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">性能基准</h2>
-                <p class="text-void-400 mb-10 mt-8">所有基准测试均为 100 次以上运行的平均值</p>
+            <section id="benchmarks" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">性能基准</h2>
+                <p class="text-void-400 mb-8 mt-6">所有基准测试均为 100 次以上运行的平均值</p>
 
                 <!-- Visual benchmark bars -->
                 <div class="glow-card p-6 sm:p-8 mb-6">
                     <h3 class="font-display font-semibold text-white mb-1">文本提取速度</h3>
-                    <p class="text-xs text-void-500 mb-6">5000 个嵌套元素</p>
+                    <p class="text-xs text-void-400 mb-6">5000 个嵌套元素</p>
 
                     <div class="space-y-3">
                         <div class="flex items-center gap-3">
@@ -1333,31 +1415,31 @@ scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-void-600/40" style="width: 8%" data-width="8"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-500 shrink-0">~12x</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">~12x</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">Selectolax</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-void-600/40" style="width: 2%" data-width="2"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-500 shrink-0">~99x</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">~99x</div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">MechanicalSoup</div>
+                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">MechanicalSoup</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
                             </div>
                             <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~776x</div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">BS4 + Lxml</div>
+                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">BS4 + Lxml</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
                             </div>
                             <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~785x</div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">BS4 + html5lib</div>
+                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">BS4 + html5lib</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
                             </div>
@@ -1368,7 +1450,7 @@ scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre
 
                 <div class="glow-card p-6 sm:p-8">
                     <h3 class="font-display font-semibold text-white mb-1">元素相似性与文本搜索</h3>
-                    <p class="text-xs text-void-500 mb-6">自适应元素查找</p>
+                    <p class="text-xs text-void-400 mb-6">自适应元素查找</p>
                     <div class="space-y-3">
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-accent-400 shrink-0">Scrapling</div>
@@ -1389,9 +1471,9 @@ scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre
             </section>
 
             <!-- ========== AI ========== -->
-            <section id="ai" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">AI 与 MCP</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">让 Claude、Cursor 等 AI 助手通过 MCP 服务器调用 Scrapling，或使用 Agent Skill 让编程智能体写出符合当前 API 的代码</p>
+            <section id="ai" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">AI 与 MCP</h2>
+                <p class="text-void-400 mb-8 mt-6 max-w-xl">让 Claude、Cursor 等 AI 助手通过 MCP 服务器调用 Scrapling，或使用 Agent Skill 让编程智能体写出符合当前 API 的代码</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1455,10 +1537,10 @@ print(markdown)</code></pre></div>
             </section>
 
             <!-- ========== FEATURES ========== -->
-            <section id="features" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-10">核心特性</h2>
+            <section id="features" class="mb-20 sm:mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">核心特性</h2>
 
-                <div class="mt-14 grid sm:grid-cols-2 gap-4">
+                <div class="mt-8 grid sm:grid-cols-2 gap-4">
                     <div class="glow-card p-6 group">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/15 to-cyber-500/5 border border-cyber-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-cyber-500/10 transition-shadow">
                             <span class="text-lg">🕷️</span>
@@ -1550,12 +1632,12 @@ print(markdown)</code></pre></div>
             <footer class="border-t border-void-800/60 pt-10 pb-16">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div class="flex items-center gap-3">
-                        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyber-600 to-accent-500 flex items-center justify-center">
-                            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        </div>
-                        <span class="text-sm text-void-500">由 <a href="https://github.com/D4Vinci" class="text-void-300 hover:text-accent-400 transition-colors">Karim Shoair</a> 用 ❤️ 打造</span>
+                        <span class="brand-mark brand-mark-sm">
+                            <img src="favicon.svg" alt="Scrapling 蜘蛛吉祥物" width="30" height="30" decoding="async">
+                        </span>
+                        <span class="text-sm text-void-400">由 <a href="https://github.com/D4Vinci" class="text-void-300 hover:text-accent-400 transition-colors">Karim Shoair</a> 用 ❤️ 打造</span>
                     </div>
-                    <div class="flex items-center gap-5 text-xs font-mono text-void-500">
+                    <div class="flex items-center gap-5 text-xs font-mono text-void-400">
                         <a href="https://github.com/D4Vinci/Scrapling" class="hover:text-cyber-400 transition-colors">GitHub</a>
                         <a href="https://scrapling.readthedocs.io" class="hover:text-cyber-400 transition-colors">Docs</a>
                         <a href="https://pypi.org/project/scrapling/" class="hover:text-cyber-400 transition-colors">PyPI</a>
@@ -1602,14 +1684,22 @@ print(markdown)</code></pre></div>
             sidebar.classList.remove('-translate-x-full');
             overlay.classList.remove('hidden');
             requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
+            menuBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
         }
         function closeSidebar() {
             sidebar.classList.add('-translate-x-full');
             overlay.classList.add('opacity-0');
             setTimeout(() => overlay.classList.add('hidden'), 300);
+            menuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
         }
         menuBtn.addEventListener('click', openSidebar);
         overlay.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024 && !sidebar.classList.contains('-translate-x-full')) closeSidebar();
+        });
         sidebar.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { if (window.innerWidth < 1024) closeSidebar(); }));
 
         // ===== Active Sidebar Link =====
@@ -1618,7 +1708,12 @@ print(markdown)</code></pre></div>
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+                    links.forEach(l => {
+                        const isActive = l.getAttribute('href') === '#' + entry.target.id;
+                        l.classList.toggle('active', isActive);
+                        if (isActive) l.setAttribute('aria-current', 'true');
+                        else l.removeAttribute('aria-current');
+                    });
                 }
             });
         }, { rootMargin: '-25% 0px -70% 0px' });
