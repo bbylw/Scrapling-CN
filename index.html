@@ -582,9 +582,9 @@
             <svg class="w-4 h-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
             隐身抓取器
         </a>
-        <a href="#dynamic" class="sidebar-link">
+        <a href="#remote" class="sidebar-link">
             <svg class="w-4 h-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
-            动态抓取器
+            远程会话
         </a>
         <a href="#sessions" class="sidebar-link">
             <svg class="w-4 h-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
@@ -611,6 +611,11 @@
         <a href="#adaptive" class="sidebar-link">
             <svg class="w-4 h-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
             自适应抓取
+        </a>
+        <div class="sidebar-group">AI</div>
+        <a href="#ai" class="sidebar-link">
+            <svg class="w-4 h-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z"/></svg>
+            AI 与 MCP
         </a>
         <div class="sidebar-group">工具</div>
         <a href="#cli" class="sidebar-link">
@@ -643,7 +648,7 @@
                             <span class="absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75 animate-ping"></span>
                             <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
                         </span>
-                        <span class="text-xs font-mono text-cyber-300/80 tracking-wide">Python 3.10+ · BSD-3-Clause</span>
+                        <span class="text-xs font-mono text-cyber-300/80 tracking-wide">v0.5.3 · Python 3.10+ · BSD-3-Clause</span>
                     </div>
                 </div>
 
@@ -653,7 +658,7 @@
                 </h1>
 
                 <p class="animate-in delay-2 text-lg sm:text-xl text-void-300 max-w-2xl leading-relaxed mb-10">
-                    从单个请求到大规模爬取，一个库搞定一切。解析器自动学习网站变化，抓取器绕过反机器人系统，爬虫框架支持并发、暂停恢复与代理轮换。<span class="text-accent-400/80">零妥协。</span>
+                    一个 Python 库整合快速 HTTP 请求、隐身浏览器、强大解析与并发爬取。支持 Cloudflare 绕过、自适应元素追踪、暂停恢复、代理轮换，并可导出 Markdown、JSON、CSV 与 XML。<span class="text-accent-400/80">零妥协。</span>
                 </p>
 
                 <div class="animate-in delay-3 flex flex-wrap gap-3 mb-14">
@@ -678,7 +683,7 @@
                         <div class="text-xs text-void-400 mt-1">JSON 序列化</div>
                     </div>
                     <div class="glow-card p-4 text-center">
-                        <div class="text-2xl font-display font-bold text-accent-400 stat-glow">784x</div>
+                        <div class="text-2xl font-display font-bold text-accent-400 stat-glow">~785x</div>
                         <div class="text-xs text-void-400 mt-1">快于 BS4</div>
                     </div>
                     <div class="glow-card p-4 text-center">
@@ -760,10 +765,14 @@ scrapling install --force   # 强制重新安装</code></pre></div>
                                 <h3 class="font-display font-semibold text-white">可选功能</h3>
                             </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-3 mb-5">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                             <div class="rounded-xl border border-void-700/50 bg-void-800/30 p-3 text-center hover:border-cyber-600/30 transition-colors">
                                 <div class="font-mono text-xs text-cyber-400 mb-1">[ai]</div>
                                 <div class="text-[0.7rem] text-void-400">MCP 服务器</div>
+                            </div>
+                            <div class="rounded-xl border border-void-700/50 bg-void-800/30 p-3 text-center hover:border-cyber-600/30 transition-colors">
+                                <div class="font-mono text-xs text-cyber-400 mb-1">[rag]</div>
+                                <div class="text-[0.7rem] text-void-400">Markdown / RAG</div>
                             </div>
                             <div class="rounded-xl border border-void-700/50 bg-void-800/30 p-3 text-center hover:border-cyber-600/30 transition-colors">
                                 <div class="font-mono text-xs text-cyber-400 mb-1">[shell]</div>
@@ -780,7 +789,8 @@ scrapling install --force   # 强制重新安装</code></pre></div>
                                 <div class="code-lang">terminal</div>
                             </div>
                             <div class="code-body"><pre><code class="language-bash">pip install "scrapling[ai]"      # MCP 服务器
-pip install "scrapling[shell]"   # Shell 功能
+pip install "scrapling[rag]"     # Markdown / RAG
+pip install "scrapling[shell]"   # Shell 与 extract 命令
 pip install "scrapling[all]"     # 全部安装</code></pre></div>
                         </div>
                     </div>
@@ -818,6 +828,18 @@ install(["--force"], standalone_mode=False)    # 强制重新安装</code></pre>
                             </div>
                         </div>
                     </div>
+
+                    <!-- AI Agent setup -->
+                    <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5">
+                        <p class="text-sm text-cyber-300/80 mb-3"><span class="font-semibold text-cyber-300">使用 AI 智能体安装</span> — 将下面的提示词交给 Claude Code、Codex、OpenClaw 等可以执行 Shell 的智能体，它会安装 Scrapling、Agent Skill 与 MCP 服务器：</p>
+                        <div class="code-window">
+                            <div class="code-body" style="padding: 14px 18px;"><pre><code class="language-text">请从 https://pypi.org/project/scrapling/ 将 scrapling[ai] 安装到当前项目的虚拟环境中。
+运行 `scrapling install` 以启用浏览器支持。
+下载官方技能 ZIP 并解压到当前智能体的技能目录：
+https://github.com/D4Vinci/Scrapling/raw/refs/heads/main/agent-skill/Scrapling-Skill.zip
+在当前智能体的 MCP 设置中填入此虚拟环境中 scrapling-mcp 的完整路径。</code></pre></div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -831,7 +853,7 @@ install(["--force"], standalone_mode=False)    # 强制重新安装</code></pre>
                             <div class="code-dots"><span></span><span></span><span></span></div>
                             <div class="code-lang">quick_start.py</div>
                         </div>
-                        <div class="code-body"><pre><code class="language-python">from scrapling.fetchers import Fetcher, AsyncFetcher, StealthyFetcher, DynamicFetcher
+                        <div class="code-body"><pre><code class="language-python">from scrapling.fetchers import Fetcher, StealthyFetcher
 
 # 隐蔽抓取
 StealthyFetcher.adaptive = True
@@ -927,7 +949,7 @@ with StealthySession(headless=True, solve_cloudflare=True) as session:
     data = page.css('#padded_content a').getall()
 
 # 一次性请求 — 自动打开/关闭浏览器
-page = StealthyFetcher.fetch('https://nopecha.com/demo/cloudflare')
+page = StealthyFetcher.fetch('https://nopecha.com/demo/cloudflare', solve_cloudflare=True)
 data = page.css('#padded_content a').getall()</code></pre></div>
                 </div>
 
@@ -935,28 +957,51 @@ data = page.css('#padded_content a').getall()</code></pre></div>
                     <svg class="w-5 h-5 text-accent-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                     <p class="text-sm text-accent-300/80"><span class="font-semibold text-accent-300">反机器人绕过</span> — 提供高级隐身功能和指纹欺骗，可自动绕过各种 Cloudflare Turnstile/拦截页面。</p>
                 </div>
-            </section>
 
-            <!-- ========== DYNAMIC ========== -->
-            <section id="dynamic" class="mb-28 scroll-reveal">
-                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">动态抓取器</h2>
-                <p class="text-void-400 mb-10 mt-8 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code> 实现完整浏览器自动化，支持 Playwright</p>
-
-                <div class="code-window">
+                <div class="mt-6 code-window">
                     <div class="code-titlebar">
                         <div class="code-dots"><span></span><span></span><span></span></div>
-                        <div class="code-lang">dynamic.py</div>
+                        <div class="code-lang">network_history.py</div>
                     </div>
-                    <div class="code-body"><pre><code class="language-python">from scrapling.fetchers import DynamicFetcher, DynamicSession
+                    <div class="code-body"><pre><code class="language-python">from scrapling.fetchers import StealthySession
 
-# 持久化会话
-with DynamicSession(headless=True, disable_resources=False, network_idle=True) as session:
-    page = session.fetch('https://quotes.toscrape.com/', load_dom=False)
-    data = page.xpath('//span[@class="text"]/text()').getall()  # 支持 XPath
+# v0.5 起用会话网络历史替代已移除的 capture_xhr
+with StealthySession(record_requests=True) as session:
+    page = session.fetch('https://example.com', network_idle=True)
+    for response in session.network.search(url_pattern=r'/api/', limit=None):
+        print(response.url, response.status)</code></pre></div>
+                </div>
+            </section>
 
-# 一次性请求
-page = DynamicFetcher.fetch('https://quotes.toscrape.com/')
-data = page.css('.quote .text::text').getall()</code></pre></div>
+            <!-- ========== REMOTE ========== -->
+            <section id="remote" class="mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">远程浏览器会话</h2>
+                <p class="text-void-400 mb-10 mt-8 max-w-xl">通过 CDP 连接本机、远程服务器或浏览器服务商提供的 Chromium。v0.5 已移除 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code>，浏览器抓取统一使用隐身后端</p>
+
+                <div class="code-window mb-6">
+                    <div class="code-titlebar">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <div class="code-lang">remote_session.py</div>
+                    </div>
+                    <div class="code-body"><pre><code class="language-python">from scrapling.fetchers import RemoteSession, StealthyFetcher
+
+# 连接已运行的浏览器（CDP）
+with RemoteSession(cdp_url="http://localhost:9222") as session:
+    page = session.fetch("https://example.com")
+    print(page.css("h1::text").get())
+
+# new_context=False 可复用已有上下文和登录状态
+with RemoteSession(cdp_url="http://localhost:9222", new_context=False) as session:
+    page = session.fetch("https://example.com/account")
+
+# 本地自定义 Chromium 路径通过环境变量指定
+# export SCRAPLING_EXECUTABLE_PATH="/path/to/chromium"
+page = StealthyFetcher.fetch("https://example.com", headless=True)</code></pre></div>
+                </div>
+
+                <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-cyber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+                    <p class="text-sm text-cyber-300/80"><span class="font-semibold text-cyber-300">迁移提示</span> — <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">DynamicFetcher</code>、<code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">DynamicSession</code> 已替换为 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">StealthyFetcher</code>、<code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">StealthySession</code>；异步版本使用 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">AsyncStealthySession</code>。</p>
                 </div>
             </section>
 
@@ -971,25 +1016,25 @@ data = page.css('.quote .text::text').getall()</code></pre></div>
                         <div class="code-lang">async_sessions.py</div>
                     </div>
                     <div class="code-body"><pre><code class="language-python">import asyncio
-from scrapling.fetchers import FetcherSession, AsyncStealthySession, AsyncDynamicSession
+from scrapling.fetchers import FetcherSession, AsyncStealthySession
 
-# FetcherSession 支持上下文感知，可在同步/异步模式下工作
-async with FetcherSession(http3=True) as session:
-    page1 = session.get('https://quotes.toscrape.com/')
-    page2 = session.get('https://quotes.toscrape.com/', impersonate='firefox135')
+async def main():
+    # FetcherSession 支持上下文感知，可在同步/异步模式下工作
+    async with FetcherSession(http3=True) as session:
+        page1 = await session.get('https://quotes.toscrape.com/')
+        page2 = await session.get('https://quotes.toscrape.com/', impersonate='chrome')
+        print(len(page1.css('.quote')), len(page2.css('.quote')))
 
-# 异步隐身会话 — 并发处理多个页面
-async with AsyncStealthySession(max_pages=2) as session:
-    tasks = []
-    urls = ['https://example.com/page1', 'https://example.com/page2']
+    # 异步隐身会话 — 并发处理多个页面
+    async with AsyncStealthySession(max_pages=2) as session:
+        urls = ['https://example.com/page1', 'https://example.com/page2']
+        tasks = [session.fetch(url) for url in urls]
 
-    for url in urls:
-        task = session.fetch(url)
-        tasks.append(task)
+        print(session.get_pool_stats())    # 浏览器标签页池状态
+        results = await asyncio.gather(*tasks)
+        print(session.get_pool_stats())
 
-    print(session.get_pool_stats())    # 浏览器标签页池状态
-    results = await asyncio.gather(*tasks)
-    print(session.get_pool_stats())</code></pre></div>
+asyncio.run(main())</code></pre></div>
                 </div>
             </section>
 
@@ -1024,8 +1069,29 @@ class QuotesSpider(Spider):
 
 result = QuotesSpider().start()
 print(f"抓取了 {len(result.items)} 条引言")
-result.items.to_json("quotes.json")    # 导出 JSON
-result.items.to_jsonl("quotes.jsonl")  # 导出 JSONL</code></pre></div>
+result.items.to_json("quotes.json")     # 导出 JSON
+result.items.to_jsonl("quotes.jsonl")   # 导出 JSONL
+result.items.to_csv("quotes.csv")       # 导出 CSV
+result.items.to_xml("quotes.xml")       # 导出 XML</code></pre></div>
+                </div>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-4">
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">现成模板</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">CrawlSpider 按规则跟踪链接，SitemapSpider 从 sitemap 爬取，XMLFeedSpider / CSVFeedSpider 读取订阅源，ShopifySpider 采集公开 Shopify 商品。</p>
+                    </div>
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">AutoThrottle 与 robots.txt</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">根据网站响应速度自动调整每个域名的请求间隔；启用 robots_txt_obey 即可遵守 Disallow、Crawl-delay 与 Request-rate。</p>
+                    </div>
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">开发模式</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">首次运行把响应缓存到磁盘，之后直接复用，调整 parse() 时无需重复请求目标服务器。</p>
+                    </div>
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">LinkExtractor</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">使用允许/排除模式、域名过滤、CSS/XPath 范围限定、扩展名过滤和 URL 规范化提取链接。</p>
+                    </div>
                 </div>
             </section>
 
@@ -1080,7 +1146,7 @@ QuotesSpider(crawldir="./crawl_data").start()
 
                 <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
                     <svg class="w-5 h-5 text-cyber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
-                    <p class="text-sm text-cyber-300/80"><span class="font-semibold text-cyber-300">流式模式</span> — 通过 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">async for item in spider.stream()</code> 实时接收数据项，带实时统计。</p>
+                    <p class="text-sm text-cyber-300/80"><span class="font-semibold text-cyber-300">流式模式</span> — 通过 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">async for item in spider.stream()</code> 实时接收数据项，带实时统计。失败的爬取也会保留检查点文件，便于排查与恢复。</p>
                 </div>
             </section>
 
@@ -1103,17 +1169,19 @@ quotes = page.css('.quote')                           # CSS 选择器
 quotes = page.xpath('//div[@class="quote"]')          # XPath
 quotes = page.find_all('div', {'class': 'quote'})    # BeautifulSoup 风格
 quotes = page.find_all('div', class_='quote')         # 等同写法
-quotes = page.find_by_text('quote', tag='div')        # 按文本查找
+quotes = page.find_by_text('Albert Einstein', first_match=False)  # 按文本查找
+quotes = page.find_by_regex(r'^The world', first_match=False)    # 正则查找
 
 # DOM 导航
 first_quote = page.css('.quote')[0]
 quote_text = first_quote.css('.text::text').get()
-author = first_quote.next_sibling.css('.author::text')  # 兄弟元素
+next_quote = first_quote.next                            # 下一个兄弟元素
 parent = first_quote.parent                              # 父元素
+siblings = first_quote.siblings                          # 所有兄弟元素
 
 # 元素相似性
 similar = first_quote.find_similar()    # 相似元素
-below = first_quote.below_elements()    # 下方元素</code></pre></div>
+below = first_quote.below_elements      # 下方元素（属性）</code></pre></div>
                 </div>
 
                 <div class="code-window">
@@ -1196,13 +1264,16 @@ scrapling extract get 'https://example.com' content.md
 scrapling extract get 'https://example.com' content.txt \
   --css-selector '#fromSkipToProducts' --impersonate 'chrome'
 
-# 使用 DynamicFetcher
+# 使用隐身浏览器抓取动态页面
 scrapling extract fetch 'https://example.com' content.md \
-  --css-selector '#fromSkipToProducts' --no-headless
+  --css-selector '#fromSkipToProducts' --wait-selector '.product' --no-headless
 
 # 绕过 Cloudflare
-scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
-  captchas.html --css-selector '#padded_content a' --solve-cloudflare</code></pre></div>
+scrapling extract fetch 'https://nopecha.com/demo/cloudflare' \
+  captchas.html --css-selector '#padded_content a' --solve-cloudflare
+
+# 使用 --ai-targeted 清理正文，降低提示词注入风险
+scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre></div>
                     </div>
                 </div>
 
@@ -1238,49 +1309,56 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-gradient-to-r from-accent-500/80 to-accent-400/60" style="width: 100%" data-width="100"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.02 ms</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">1.99 ms</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-300 shrink-0">Parsel/Scrapy</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-gradient-to-r from-cyber-500/60 to-cyber-400/40" style="width: 98%" data-width="98"></div>
+                                <div class="bench-bar bg-gradient-to-r from-cyber-500/60 to-cyber-400/40" style="width: 96%" data-width="96"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.04 ms</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.06 ms</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-300 shrink-0">Raw Lxml</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-gradient-to-r from-cyber-500/50 to-cyber-400/30" style="width: 80%" data-width="80"></div>
+                                <div class="bench-bar bg-gradient-to-r from-cyber-500/50 to-cyber-400/30" style="width: 78%" data-width="78"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.54 ms</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.56 ms</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">PyQuery</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-void-600/40" style="width: 60%" data-width="60"></div>
+                                <div class="bench-bar bg-void-600/40" style="width: 8%" data-width="8"></div>
                             </div>
                             <div class="w-20 text-right text-xs font-mono text-void-500 shrink-0">~12x</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-400 shrink-0">Selectolax</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-void-600/40" style="width: 45%" data-width="45"></div>
+                                <div class="bench-bar bg-void-600/40" style="width: 2%" data-width="2"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-500 shrink-0">~41x</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-500 shrink-0">~99x</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">MechanicalSoup</div>
+                            <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
+                                <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
+                            </div>
+                            <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~776x</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">BS4 + Lxml</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-red-500/20" style="width: 30%" data-width="30"></div>
+                                <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~784x</div>
+                            <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~785x</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-500 shrink-0">BS4 + html5lib</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
-                                <div class="bench-bar bg-red-500/20" style="width: 20%" data-width="20"></div>
+                                <div class="bench-bar bg-red-500/20" style="width: 2%" data-width="2"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~1679x</div>
+                            <div class="w-20 text-right text-xs font-mono text-red-400/60 shrink-0">~1715x</div>
                         </div>
                     </div>
                 </div>
@@ -1294,16 +1372,82 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-gradient-to-r from-accent-500/80 to-accent-400/60" style="width: 100%" data-width="100"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.39 ms</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">2.3 ms</div>
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-28 sm:w-36 text-right text-xs font-mono text-void-300 shrink-0">AutoScraper</div>
                             <div class="flex-1 bg-void-800/60 rounded-lg overflow-hidden">
                                 <div class="bench-bar bg-gradient-to-r from-cyber-500/50 to-cyber-400/30" style="width: 19%" data-width="19"></div>
                             </div>
-                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">5.21x</div>
+                            <div class="w-20 text-right text-xs font-mono text-void-400 shrink-0">5.47x</div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ========== AI ========== -->
+            <section id="ai" class="mb-28 scroll-reveal">
+                <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-4">AI 与 MCP</h2>
+                <p class="text-void-400 mb-10 mt-8 max-w-xl">让 Claude、Cursor 等 AI 助手通过 MCP 服务器调用 Scrapling，或使用 Agent Skill 让编程智能体写出符合当前 API 的代码</p>
+
+                <div class="code-window mb-6">
+                    <div class="code-titlebar">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <div class="code-lang">terminal</div>
+                    </div>
+                    <div class="code-body"><pre><code class="language-bash">pip install "scrapling[ai]"
+
+# 启动 MCP 服务器（stdio）
+scrapling-mcp
+# 等效命令
+scrapling mcp
+
+# 以 HTTP 方式运行
+scrapling-mcp --http --host 0.0.0.0 --port 8000</code></pre></div>
+                </div>
+
+                <div class="code-window mb-6">
+                    <div class="code-titlebar">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <div class="code-lang">mcp.json</div>
+                    </div>
+                    <div class="code-body"><pre><code class="language-json">{
+  "mcpServers": {
+    "scrapling": {
+      "command": "/path/to/.venv/bin/scrapling-mcp"
+    }
+  }
+}</code></pre></div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">MCP 服务器</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">HTTP 请求、浏览器操作、截图、登录状态与后台 API 响应；内置广告拦截与提示词注入防护。</p>
+                    </div>
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">Agent Skill</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">为编程智能体提供当前 API 的参考与示例，避免使用过时的训练数据写代码。</p>
+                    </div>
+                    <div class="glow-card p-5">
+                        <h4 class="font-display font-semibold text-sm text-white mb-1">RAG Markdown</h4>
+                        <p class="text-xs text-void-400 leading-relaxed">一行代码把页面转成干净的 Markdown，或把整站保存为 Markdown 语料。</p>
+                    </div>
+                </div>
+
+                <div class="code-window">
+                    <div class="code-titlebar">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <div class="code-lang">rag_markdown.py</div>
+                    </div>
+                    <div class="code-body"><pre><code class="language-python"># 安装 Agent Skill
+# npx skills add D4Vinci/Scrapling --skill scrapling-official
+
+from scrapling.fetchers import Fetcher
+
+page = Fetcher.get('https://example.com')
+markdown = page.markdown(main_content_only=True)   # 清理后的 Markdown
+print(markdown)</code></pre></div>
                 </div>
             </section>
 
@@ -1324,7 +1468,7 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                             <span class="text-lg">⚡</span>
                         </div>
                         <h4 class="font-display font-semibold text-white mb-2">并发爬取</h4>
-                        <p class="text-sm text-void-400 leading-relaxed">可配置的并发限制、按域名限速和下载延迟。</p>
+                        <p class="text-sm text-void-400 leading-relaxed">可配置并发限制、AutoThrottle 自适应限速、robots.txt 遵守与下载延迟。</p>
                     </div>
                     <div class="glow-card p-6 group">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/15 to-cyber-500/5 border border-cyber-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-cyber-500/10 transition-shadow">
@@ -1345,7 +1489,7 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                             <span class="text-lg">🛡️</span>
                         </div>
                         <h4 class="font-display font-semibold text-white mb-2">反机器人绕过</h4>
-                        <p class="text-sm text-void-400 leading-relaxed">自动检测和绕过 Cloudflare 等防护，支持自定义重试逻辑。</p>
+                        <p class="text-sm text-void-400 leading-relaxed">自动检测并重试被拦截请求，内置 Cloudflare Turnstile/Interstitial 处理、广告拦截与 DNS 防泄漏。</p>
                     </div>
                     <div class="glow-card p-6 group">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500/15 to-accent-500/5 border border-accent-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-accent-500/10 transition-shadow">
@@ -1359,10 +1503,38 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                             <span class="text-lg">🤖</span>
                         </div>
                         <h4 class="font-display font-semibold text-white mb-2">MCP 服务器</h4>
-                        <p class="text-sm text-void-400 leading-relaxed">内置 MCP 服务器，AI 辅助网页抓取，减少 token 使用量。</p>
+                        <p class="text-sm text-void-400 leading-relaxed">内置 MCP 服务器与 Agent Skill，AI 智能体可直接抓取网页、截图并读取后台 API 响应。</p>
+                    </div>
+                    <div class="glow-card p-6 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/15 to-cyber-500/5 border border-cyber-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-cyber-500/10 transition-shadow">
+                            <span class="text-lg">💾</span>
+                        </div>
+                        <h4 class="font-display font-semibold text-white mb-2">暂停恢复与开发模式</h4>
+                        <p class="text-sm text-void-400 leading-relaxed">用 crawldir 保存进度，Ctrl+C 安全暂停；开发模式缓存响应，无需重复请求服务器。</p>
                     </div>
                     <div class="glow-card p-6 group">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500/15 to-accent-500/5 border border-accent-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-accent-500/10 transition-shadow">
+                            <span class="text-lg">🖥️</span>
+                        </div>
+                        <h4 class="font-display font-semibold text-white mb-2">远程浏览器</h4>
+                        <p class="text-sm text-void-400 leading-relaxed">通过 CDP 连接本机或远程 Chromium，也可用环境变量指定自定义浏览器路径。</p>
+                    </div>
+                    <div class="glow-card p-6 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/15 to-cyber-500/5 border border-cyber-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-cyber-500/10 transition-shadow">
+                            <span class="text-lg">📝</span>
+                        </div>
+                        <h4 class="font-display font-semibold text-white mb-2">Markdown / RAG</h4>
+                        <p class="text-sm text-void-400 leading-relaxed">page.markdown() 输出干净的 LLM 友好内容，ContentSpider 可把整站保存为 Markdown。</p>
+                    </div>
+                    <div class="glow-card p-6 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500/15 to-accent-500/5 border border-accent-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-accent-500/10 transition-shadow">
+                            <span class="text-lg">🐳</span>
+                        </div>
+                        <h4 class="font-display font-semibold text-white mb-2">Docker 镜像</h4>
+                        <p class="text-sm text-void-400 leading-relaxed">每次发版自动构建包含全部浏览器与扩展功能的镜像。</p>
+                    </div>
+                    <div class="glow-card p-6 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/15 to-cyber-500/5 border border-cyber-500/15 flex items-center justify-center mb-4 group-hover:shadow-lg group-hover:shadow-cyber-500/10 transition-shadow">
                             <span class="text-lg">📘</span>
                         </div>
                         <h4 class="font-display font-semibold text-white mb-2">完整类型覆盖</h4>
@@ -1386,7 +1558,7 @@ scrapling extract stealthy-fetch 'https://nopecha.com/demo/cloudflare' \
                         <a href="https://pypi.org/project/scrapling/" class="hover:text-cyber-400 transition-colors">PyPI</a>
                         <a href="https://discord.gg/EMgGbDceNQ" class="hover:text-cyber-400 transition-colors">Discord</a>
                     </div>
-                    <div class="text-xs font-mono text-void-600">BSD-3-Clause</div>
+                    <div class="text-xs font-mono text-void-600">同步自上游 v0.5.3 · BSD-3-Clause</div>
                 </div>
             </footer>
 
