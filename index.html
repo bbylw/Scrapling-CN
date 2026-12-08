@@ -536,6 +536,94 @@
         main { overflow-x: clip; }
         h1, h2, h3, h4 { text-wrap: balance; }
         p { text-wrap: pretty; }
+
+        /* ===== Long-form reading typography ===== */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        main section:not(#hero) > p {
+            font-size: 1.0625rem;      /* 17px, ~38-40 CJK chars per line at max-w-2xl */
+            line-height: 1.85;
+            letter-spacing: 0.012em;
+        }
+        main section p code.font-mono {
+            font-size: 0.85em;
+            padding: 0.12em 0.4em;
+            border-radius: 0.35em;
+            vertical-align: baseline;
+        }
+        main section h2 { line-height: 1.16; letter-spacing: -0.02em; }
+        main section h3 { font-size: 1.1rem; line-height: 1.4; letter-spacing: -0.01em; }
+        main section h3 + p, main section h4 + p { margin-top: 0.4rem; }
+        html.dark main section:not(#hero) > p.text-void-400 { color: #98a1c2; }
+        html.dark .text-void-400 { color: #7f88ab; }
+        html.dark .sidebar-link { color: #8089ab; }
+
+        /* ===== Heading anchors ===== */
+        .section-heading { scroll-margin-top: 6rem; }
+        .heading-anchor {
+            display: inline-block;
+            margin-left: 0.4em;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55em;
+            font-weight: 500;
+            color: rgba(0,255,200,0.72);
+            text-decoration: none;
+            vertical-align: middle;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 0.2s, transform 0.2s, color 0.2s;
+        }
+        .section-heading:hover .heading-anchor { opacity: 1; transform: translateX(0); }
+        .heading-anchor:hover { color: #00ffc8; }
+        .heading-anchor:focus-visible { opacity: 1; transform: translateX(0); }
+        html:not(.dark) .heading-anchor { color: #047857; }
+
+        /* ===== Callout cards ===== */
+        .callout { line-height: 1.7; }
+        .callout > :last-child { min-width: 0; }
+        .callout p { margin-bottom: 0.5rem; }
+        .callout p:last-child { margin-bottom: 0; }
+
+        /* ===== Reading progress & back to top ===== */
+        #readingProgress {
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 100%; height: 2px;
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            background: linear-gradient(90deg, #6366f1, #00ffc8);
+            pointer-events: none;
+            will-change: transform;
+        }
+        .back-to-top {
+            position: fixed;
+            right: 1.25rem; bottom: 1.25rem;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            color: #a0abff;
+            background: rgba(13,16,37,0.88);
+            border: 1px solid rgba(99,102,241,0.25);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.25s, transform 0.25s, border-color 0.25s, color 0.25s, visibility 0.25s;
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+        .back-to-top:hover { color: #00ffc8; border-color: rgba(0,255,200,0.4); }
+        html:not(.dark) .back-to-top {
+            color: #4338ca;
+            background: rgba(255,255,255,0.94);
+            border-color: rgba(30,33,64,0.14);
+            box-shadow: 0 8px 24px rgba(30,33,64,0.14);
+        }
+        html:not(.dark) .back-to-top:hover { color: #047857; border-color: rgba(5,150,105,0.4); }
         ::selection { background: rgba(0,255,200,0.22); color: inherit; }
         :where(a, button):focus-visible {
             outline: 2px solid rgba(0,255,200,0.65);
@@ -574,8 +662,17 @@
 
         /* Code titlebar: keep dots + language label left, copy button right */
         .code-titlebar { justify-content: flex-start; gap: 14px; padding-right: 84px; }
-        .code-lang { margin-right: auto; }
-        .copy-btn { top: 9px; right: 12px; }
+        .code-lang { margin-right: auto; color: #8f9ac9; }
+        .copy-btn {
+            top: 9px; right: 12px;
+            color: #aeb8e6;
+            background: rgba(99,102,241,0.14);
+            border-color: rgba(99,102,241,0.24);
+        }
+        pre code.hljs { font-size: 0.85rem; line-height: 1.8; tab-size: 4; }
+        pre code .hljs-comment, pre code .hljs-quote { color: #8b97b0; }
+        .code-body { overscroll-behavior-x: contain; scrollbar-width: thin; }
+        .code-body::-webkit-scrollbar { height: 7px; }
 
         /* Sidebar fine-tuning */
         .sidebar { scrollbar-width: thin; scrollbar-color: rgba(99,102,241,0.22) transparent; }
@@ -583,13 +680,22 @@
 
         @media (max-width: 640px) {
             .code-body { padding: 16px 14px; }
-            pre code.hljs { font-size: 0.76rem; line-height: 1.7; }
+            pre code.hljs { font-size: 0.78rem; line-height: 1.75; }
             .code-titlebar { padding: 10px 12px; padding-right: 76px; }
             .code-dots span { width: 10px; height: 10px; }
             .brand-mark { width: 34px; height: 34px; }
+            main section:not(#hero) > p { font-size: 1rem; line-height: 1.8; letter-spacing: 0.01em; }
+            .heading-anchor { display: none; }
+            .copy-btn { padding: 6px 11px; font-size: 0.7rem; }
+            .back-to-top { right: 1rem; bottom: 1rem; }
+            .callout { line-height: 1.65; }
         }
         @media (hover: none) {
             .copy-btn { opacity: 1; }
+        }
+        @media (pointer: coarse) {
+            .sidebar-link { padding-top: 11px; padding-bottom: 11px; }
+            .sidebar-group { padding-top: 22px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -638,6 +744,7 @@
                 </button>
             </div>
         </div>
+        <div id="readingProgress" aria-hidden="true"></div>
     </nav>
 
     <!-- ==================== MOBILE OVERLAY ==================== -->
@@ -900,7 +1007,7 @@ docker pull ghcr.io/d4vinci/scrapling:latest</code></pre></div>
                     </div>
 
                     <!-- Tip -->
-                    <div class="rounded-2xl border border-accent-400/15 bg-accent-400/[0.03] p-5 flex gap-4">
+                    <div class="callout rounded-2xl border border-accent-400/15 bg-accent-400/[0.03] p-5 flex gap-4">
                         <div class="text-accent-400 mt-0.5 shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
                         </div>
@@ -915,7 +1022,7 @@ install(["--force"], standalone_mode=False)    # 强制重新安装</code></pre>
                     </div>
 
                     <!-- AI Agent setup -->
-                    <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5">
+                    <div class="callout rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5">
                         <p class="text-sm text-cyber-300/80 mb-3"><span class="font-semibold text-cyber-300">使用 AI 智能体安装</span> — 将下面的提示词交给 Claude Code、Codex、OpenClaw 等可以执行 Shell 的智能体，它会安装 Scrapling、Agent Skill 与 MCP 服务器：</p>
                         <div class="code-window">
                             <div class="code-body" style="padding: 14px 18px;"><pre><code class="language-text">请从 https://pypi.org/project/scrapling/ 将 scrapling[ai] 安装到当前项目的虚拟环境中。
@@ -972,7 +1079,7 @@ MySpider().start()</code></pre></div>
             <!-- ========== FETCHER ========== -->
             <section id="fetcher" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">HTTP 抓取器</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">Fetcher</code> 和 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">FetcherSession</code> 实现快速且隐蔽的 HTTP 请求</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">Fetcher</code> 和 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">FetcherSession</code> 实现快速且隐蔽的 HTTP 请求</p>
 
                 <div class="code-window mb-8">
                     <div class="code-titlebar">
@@ -1019,7 +1126,7 @@ quotes = page.css('.quote .text::text').getall()</code></pre></div>
             <!-- ========== STEALTHY ========== -->
             <section id="stealthy" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">隐身抓取器</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">StealthyFetcher</code> 绕过 Cloudflare Turnstile 等反机器人系统</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">使用 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">StealthyFetcher</code> 绕过 Cloudflare Turnstile 等反机器人系统</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1038,7 +1145,7 @@ page = StealthyFetcher.fetch('https://nopecha.com/demo/cloudflare', solve_cloudf
 data = page.css('#padded_content a').getall()</code></pre></div>
                 </div>
 
-                <div class="rounded-2xl border border-accent-400/15 bg-accent-400/[0.03] p-5 flex items-start gap-3">
+                <div class="callout rounded-2xl border border-accent-400/15 bg-accent-400/[0.03] p-5 flex items-start gap-3">
                     <svg class="w-5 h-5 text-accent-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                     <p class="text-sm text-accent-300/80"><span class="font-semibold text-accent-300">反机器人绕过</span> — 提供高级隐身功能和指纹欺骗，可自动绕过各种 Cloudflare Turnstile/拦截页面。</p>
                 </div>
@@ -1061,7 +1168,7 @@ with StealthySession(record_requests=True) as session:
             <!-- ========== REMOTE ========== -->
             <section id="remote" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">远程浏览器会话</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">通过 CDP 连接本机、远程服务器或浏览器服务商提供的 Chromium。v0.5 已移除 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code>，浏览器抓取统一使用隐身后端</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">通过 CDP 连接本机、远程服务器或浏览器服务商提供的 Chromium。v0.5 已移除 <code class="font-mono text-xs text-cyber-300 bg-cyber-950/50 px-2 py-0.5 rounded-md border border-cyber-800/30">DynamicFetcher</code>，浏览器抓取统一使用隐身后端</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1084,7 +1191,7 @@ with RemoteSession(cdp_url="http://localhost:9222", new_context=False) as sessio
 page = StealthyFetcher.fetch("https://example.com", headless=True)</code></pre></div>
                 </div>
 
-                <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
+                <div class="callout rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
                     <svg class="w-5 h-5 text-cyber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
                     <p class="text-sm text-cyber-300/80"><span class="font-semibold text-cyber-300">迁移提示</span> — <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">DynamicFetcher</code>、<code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">DynamicSession</code> 已替换为 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">StealthyFetcher</code>、<code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">StealthySession</code>；异步版本使用 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">AsyncStealthySession</code>。</p>
                 </div>
@@ -1093,7 +1200,7 @@ page = StealthyFetcher.fetch("https://example.com", headless=True)</code></pre><
             <!-- ========== SESSIONS ========== -->
             <section id="sessions" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">异步会话管理</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">所有抓取器完整支持异步，提供专用异步会话类</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">所有抓取器完整支持异步，提供专用异步会话类</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1126,7 +1233,7 @@ asyncio.run(main())</code></pre></div>
             <!-- ========== SPIDER ========== -->
             <section id="spider" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">基础爬虫</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">类 Scrapy 的 API，支持并发请求、分页跟踪和数据导出</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">类 Scrapy 的 API，支持并发请求、分页跟踪和数据导出</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1183,7 +1290,7 @@ result.items.to_xml("quotes.xml")       # 导出 XML</code></pre></div>
             <!-- ========== MULTI SESSION ========== -->
             <section id="multi-session" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">多会话爬虫</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">在单个爬虫中混合使用 HTTP 请求和隐身浏览器会话</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">在单个爬虫中混合使用 HTTP 请求和隐身浏览器会话</p>
 
                 <div class="code-window">
                     <div class="code-titlebar">
@@ -1215,7 +1322,7 @@ class MultiSessionSpider(Spider):
             <!-- ========== CHECKPOINT ========== -->
             <section id="checkpoint" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">暂停与恢复</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">基于检查点的爬取持久化，Ctrl+C 优雅关闭，重启自动恢复</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">基于检查点的爬取持久化，Ctrl+C 优雅关闭，重启自动恢复</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1229,7 +1336,7 @@ QuotesSpider(crawldir="./crawl_data").start()
 # 再次运行时传入相同 crawldir，从停止处继续</code></pre></div>
                 </div>
 
-                <div class="rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
+                <div class="callout rounded-2xl border border-cyber-500/15 bg-cyber-500/[0.03] p-5 flex items-start gap-3">
                     <svg class="w-5 h-5 text-cyber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
                     <p class="text-sm text-cyber-300/80"><span class="font-semibold text-cyber-300">流式模式</span> — 通过 <code class="font-mono text-xs bg-cyber-950/50 px-1.5 py-0.5 rounded border border-cyber-800/30">async for item in spider.stream()</code> 实时接收数据项，带实时统计。失败的爬取也会保留检查点文件，便于排查与恢复。</p>
                 </div>
@@ -1238,7 +1345,7 @@ QuotesSpider(crawldir="./crawl_data").start()
             <!-- ========== SELECTORS ========== -->
             <section id="selectors" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">选择器与导航</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">CSS、XPath、BeautifulSoup 风格、文本搜索等多种选择方式</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">CSS、XPath、BeautifulSoup 风格、文本搜索等多种选择方式</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1285,7 +1392,7 @@ page = Selector("&lt;html&gt;...&lt;/html&gt;")
             <!-- ========== ADAPTIVE ========== -->
             <section id="adaptive" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">自适应抓取</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">智能相似度算法，在网站变化后自动重新定位元素</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">智能相似度算法，在网站变化后自动重新定位元素</p>
 
                 <div class="grid sm:grid-cols-2 gap-4 mb-8">
                     <div class="glow-card p-6">
@@ -1325,7 +1432,7 @@ products = page.css('.product', adaptive=True)</code></pre></div>
             <!-- ========== CLI ========== -->
             <section id="cli" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">命令行工具</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">无需编写代码即可抓取和提取网页内容</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">无需编写代码即可抓取和提取网页内容</p>
 
                 <div class="space-y-5">
                     <div class="code-window">
@@ -1473,7 +1580,7 @@ scrapling extract get 'https://example.com' content.md --ai-targeted</code></pre
             <!-- ========== AI ========== -->
             <section id="ai" class="mb-20 sm:mb-28 scroll-reveal">
                 <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-white mb-6">AI 与 MCP</h2>
-                <p class="text-void-400 mb-8 mt-6 max-w-xl">让 Claude、Cursor 等 AI 助手通过 MCP 服务器调用 Scrapling，或使用 Agent Skill 让编程智能体写出符合当前 API 的代码</p>
+                <p class="text-void-400 mb-8 mt-6 max-w-2xl">让 Claude、Cursor 等 AI 助手通过 MCP 服务器调用 Scrapling，或使用 Agent Skill 让编程智能体写出符合当前 API 的代码</p>
 
                 <div class="code-window mb-6">
                     <div class="code-titlebar">
@@ -1650,6 +1757,10 @@ print(markdown)</code></pre></div>
         </div>
     </main>
 
+    <button id="backToTop" class="back-to-top" type="button" aria-label="回到顶部">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+    </button>
+
     <script>
         hljs.highlightAll();
 
@@ -1702,22 +1813,101 @@ print(markdown)</code></pre></div>
         });
         sidebar.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { if (window.innerWidth < 1024) closeSidebar(); }));
 
-        // ===== Active Sidebar Link =====
-        const sections = document.querySelectorAll('section[id]');
+        // Swipe left on the mobile drawer to close it
+        let touchStartX = 0, touchStartY = 0, isTouching = false;
+        sidebar.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isTouching = true;
+        }, { passive: true });
+        sidebar.addEventListener('touchend', e => {
+            if (!isTouching) return;
+            isTouching = false;
+            const touch = e.changedTouches[0];
+            const dx = touch.clientX - touchStartX;
+            const dy = touch.clientY - touchStartY;
+            if (dx < -55 && Math.abs(dy) < 60) closeSidebar();
+        }, { passive: true });
+
+        // ===== Heading Anchors =====
+        document.querySelectorAll('main section[id] > h2.section-heading').forEach(h2 => {
+            const section = h2.closest('section');
+            const label = h2.textContent.trim();
+            const anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = '#' + section.id;
+            anchor.textContent = '#';
+            anchor.setAttribute('aria-label', '本节链接：' + label);
+            h2.appendChild(anchor);
+        });
+
+        // ===== Scrollspy, reading progress, back to top =====
+        const sections = [...document.querySelectorAll('section[id]')];
         const links = document.querySelectorAll('.sidebar-link');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    links.forEach(l => {
-                        const isActive = l.getAttribute('href') === '#' + entry.target.id;
-                        l.classList.toggle('active', isActive);
-                        if (isActive) l.setAttribute('aria-current', 'true');
-                        else l.removeAttribute('aria-current');
-                    });
-                }
+        const progressBar = document.getElementById('readingProgress');
+        const backToTop = document.getElementById('backToTop');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let spyTicking = false;
+        let lastActiveId = '';
+
+        function setActiveLink(id) {
+            if (id === lastActiveId) return;
+            lastActiveId = id;
+            links.forEach(l => {
+                const isActive = l.getAttribute('href') === '#' + id;
+                l.classList.toggle('active', isActive);
+                if (isActive) l.setAttribute('aria-current', 'true');
+                else l.removeAttribute('aria-current');
             });
-        }, { rootMargin: '-25% 0px -70% 0px' });
-        sections.forEach(s => observer.observe(s));
+            if (window.innerWidth >= 1024) {
+                const activeLink = [...links].find(l => l.getAttribute('href') === '#' + id);
+                if (!activeLink) return;
+                const linkRect = activeLink.getBoundingClientRect();
+                const sideRect = sidebar.getBoundingClientRect();
+                if (linkRect.top < sideRect.top + 64) {
+                    sidebar.scrollTop -= (sideRect.top + 64 - linkRect.top);
+                } else if (linkRect.bottom > sideRect.bottom - 24) {
+                    sidebar.scrollTop += (linkRect.bottom - (sideRect.bottom - 24));
+                }
+            }
+        }
+
+        function updateReadingUI() {
+            const scrollTop = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
+            if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+            if (backToTop) backToTop.classList.toggle('show', scrollTop > 600);
+
+            let current = sections[0];
+            for (const section of sections) {
+                if (section.getBoundingClientRect().top <= 120) current = section;
+                else break;
+            }
+            if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+                current = sections[sections.length - 1];
+            }
+            if (current) setActiveLink(current.id);
+            spyTicking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!spyTicking) {
+                spyTicking = true;
+                requestAnimationFrame(updateReadingUI);
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateReadingUI, { passive: true });
+        window.addEventListener('scrollend', updateReadingUI);
+        window.addEventListener('hashchange', () => setTimeout(updateReadingUI, 80));
+        updateReadingUI();
+
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+            });
+        }
 
         // ===== Scroll Reveal =====
         const revealObserver = new IntersectionObserver(entries => {
